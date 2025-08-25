@@ -83,6 +83,17 @@ const MessageList: React.FC = () => {
               </div>
             </div>
 
+            {message.inlineData?.map((inlineData) => {
+              switch (inlineData.mimeType) {
+                case "image/png":
+                  return (
+                    <img src={`data:image/png;base64,${inlineData.data}`}></img>
+                  );
+                default:
+                  return `unhandled inlineData type: ${inlineData.mimeType}`;
+              }
+            })}
+
             {message.visualization && (
               <DataVisualization visualization={message.visualization} />
             )}

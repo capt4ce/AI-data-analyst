@@ -2,7 +2,6 @@ import React, { useState, useRef } from "react";
 import { useAppContext } from "../../context/AppContext";
 import { fetchAndParseCSV, getDataSummary } from "../../services/csvService";
 import aiService from "../../services/aiService";
-import { getAIApiKey, hasAIApiKey } from "../../utils/env";
 
 const CSVInput: React.FC = () => {
   const { state, dispatch } = useAppContext();
@@ -13,16 +12,6 @@ const CSVInput: React.FC = () => {
 
     if (!url.trim()) {
       dispatch({ type: "SET_ERROR", payload: "Please enter a CSV URL" });
-      return;
-    }
-
-    const apiKey = getAIApiKey();
-    if (!hasAIApiKey()) {
-      dispatch({
-        type: "SET_ERROR",
-        payload:
-          "OpenAI API key is not configured. Please set VITE_AI_API_KEY in your environment variables.",
-      });
       return;
     }
 
@@ -95,14 +84,12 @@ const CSVInput: React.FC = () => {
     dispatch({ type: "CLEAR_MESSAGES" });
     dispatch({ type: "SET_ERROR", payload: null });
 
-    // Clear the OpenAI service session
+    // Clear the AI service session
     try {
-      if (hasAIApiKey()) {
-        aiService.clearSession();
-      }
+      aiService.clearSession();
     } catch (error) {
       // Ignore errors when clearing session
-      console.warn("Failed to clear OpenAI session:", error);
+      console.warn("Failed to clear AI session:", error);
     }
   };
 

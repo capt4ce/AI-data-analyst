@@ -1,6 +1,4 @@
-import { getAIApiKey } from "../../utils/env";
-import { AIMultiModelService } from "./AIMultiModelService";
-import { GeminiService } from "./geminiService";
+import BackendApiService from "../backendApiService";
 
-// const aiService = new AIMultiModelService(getAIApiKey());
-export default new GeminiService(getAIApiKey());
+// Use the backend API service instead of direct AI services
+export default new BackendApiService();

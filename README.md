@@ -1,6 +1,6 @@
 # AI Data Analyzer
 
-A modern React TypeScript application that allows users to analyze CSV data using OpenAI's GPT-4 API. Users can upload CSV files via public URLs and interact with an AI assistant to get insights, ask questions, and generate visualizations.
+A modern full-stack React TypeScript application that allows users to analyze CSV data using Google's Gemini AI. The application features a separate backend server for AI processing and a React frontend for user interaction.
 
 ## Features
 
@@ -16,13 +16,22 @@ A modern React TypeScript application that allows users to analyze CSV data usin
 
 ## Tech Stack
 
-- **Frontend**: React 18 + TypeScript
+### Frontend
+
+- **Framework**: React 18 + TypeScript
 - **Styling**: Tailwind CSS
 - **Charts**: Recharts
 - **CSV Parsing**: Papa Parse
-- **AI Integration**: OpenAI SDK
 - **Build Tool**: Vite
 - **State Management**: React Context + useReducer
+
+### Backend
+
+- **Runtime**: Node.js + TypeScript
+- **Framework**: Express.js
+- **AI Integration**: Google Gemini AI
+- **Session Management**: In-memory storage
+- **CORS**: Enabled for frontend communication
 
 ## Getting Started
 
@@ -30,7 +39,7 @@ A modern React TypeScript application that allows users to analyze CSV data usin
 
 - Node.js 18+
 - pnpm (recommended) or npm
-- OpenAI API key
+- Google Gemini API key
 
 ### Installation
 
@@ -41,38 +50,70 @@ git clone <repository-url>
 cd ai-data-analyzer
 ```
 
-2. Install dependencies:
+2. Install frontend dependencies:
 
 ```bash
 pnpm install
 ```
 
-3. Set up environment variables:
+3. Install backend dependencies:
+
+```bash
+cd backend
+pnpm install
+cd ..
+```
+
+4. Set up environment variables:
+
+**Frontend (.env):**
 
 ```bash
 cp .env.example .env
 ```
 
-Edit the `.env` file and add your OpenAI API key:
+Edit the `.env` file:
 
 ```bash
-VITE_AI_API_KEY=your_actual_openai_api_key_here
+VITE_BACKEND_URL=http://localhost:3001
 ```
 
-4. Start the development server:
+**Backend (backend/.env):**
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+Edit the `backend/.env` file and add your Gemini API key:
+
+```bash
+AI_API_KEY=your_gemini_api_key_here
+PORT=3001
+NODE_ENV=development
+FRONTEND_URL=http://localhost:5173
+```
+
+5. Start the backend server:
+
+```bash
+cd backend
+pnpm dev
+```
+
+6. In a new terminal, start the frontend development server:
 
 ```bash
 pnpm dev
 ```
 
-5. Open your browser and navigate to `http://localhost:5173`
+7. Open your browser and navigate to `http://localhost:5173`
 
 ### Usage
 
 1. **Load CSV Data**: Enter a publicly accessible CSV URL and click "Load CSV"
-2. **Set API Key**: Click "Set OpenAI API Key" and enter your OpenAI API key
-3. **Ask Questions**: Start chatting with the AI about your data
-4. **Request Visualizations**: Ask for charts or tables to visualize your data
+2. **Ask Questions**: Start chatting with the AI about your data (API key is configured on the backend)
+3. **Request Visualizations**: Ask for charts or tables to visualize your data
 
 ### Example CSV URLs for Testing
 
@@ -81,16 +122,26 @@ pnpm dev
 ## Project Structure
 
 ```
-src/
-├── components/           # React components
-│   ├── CSVInput/        # CSV URL input and loading
-│   ├── ChatInterface/   # Chat input and API key management
-│   ├── MessageList/     # Chat message display
-│   └── DataVisualization/ # Charts and tables
-├── context/             # React Context for state management
-├── services/            # API services (OpenAI, CSV parsing)
-├── types/               # TypeScript type definitions
-└── utils/               # Utility functions
+├── src/                     # Frontend source code
+│   ├── components/          # React components
+│   │   ├── CSVInput/       # CSV URL input and loading
+│   │   ├── ChatInterface/  # Chat input interface
+│   │   ├── MessageList/    # Chat message display
+│   │   └── DataVisualization/ # Charts and tables
+│   ├── context/            # React Context for state management
+│   ├── services/           # Frontend API services
+│   │   ├── aiService/      # AI service integration
+│   │   └── backendApiService.ts # Backend API communication
+│   ├── types/              # TypeScript type definitions
+│   └── utils/              # Utility functions
+└── backend/                # Backend server
+    ├── src/
+    │   ├── routes/         # API route handlers
+    │   ├── services/       # AI service implementations
+    │   ├── types/          # Backend type definitions
+    │   └── index.ts        # Server entry point
+    ├── package.json        # Backend dependencies
+    └── README.md           # Backend documentation
 ```
 
 ## Key Components
@@ -121,7 +172,7 @@ src/
 
 ## AI Integration
 
-The application uses OpenAI's GPT-4 Turbo model with enhanced analytical capabilities:
+The application uses Google's Gemini AI with enhanced analytical capabilities:
 
 ### Enhanced Data Analysis Features
 
@@ -151,17 +202,27 @@ The AI assistant is equipped with a specialized system prompt that:
 
 ## Security & Privacy
 
-- API keys are stored in browser localStorage only
-- No data is sent to external servers except OpenAI
-- CSV data is processed entirely in the browser
-- All communication with OpenAI uses HTTPS
+- API keys are stored securely on the backend server
+- Frontend communicates with backend via REST API
+- CSV data is processed by the AI service on the backend
+- All communication uses HTTPS in production
+- Session-based AI conversations with automatic cleanup
 
 ## Available Scripts
 
-- `pnpm dev` - Start development server
-- `pnpm build` - Build for production
-- `pnpm preview` - Preview production build
-- `pnpm test` - Run tests
+### Frontend
+
+- `pnpm dev` - Start frontend development server
+- `pnpm build` - Build frontend for production
+- `pnpm preview` - Preview frontend production build
+- `pnpm test` - Run frontend tests
+
+### Backend
+
+- `cd backend && pnpm dev` - Start backend development server
+- `cd backend && pnpm build` - Build backend for production
+- `cd backend && pnpm start` - Start backend production server
+- `cd backend && pnpm test` - Run backend tests
 
 ## Contributing
 

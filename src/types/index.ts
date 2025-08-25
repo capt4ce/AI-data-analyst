@@ -1,3 +1,5 @@
+import type { Blob } from "@google/genai";
+
 export interface CSVData {
   headers: string[];
   rows: any[][];
@@ -10,6 +12,7 @@ export interface Message {
   content: string;
   timestamp: Date;
   visualization?: VisualizationData;
+  inlineData?: Blob[];
 }
 
 export interface VisualizationData {
@@ -61,6 +64,7 @@ export type AppAction =
 
 export interface AIResponse {
   content: string;
-  images?: [];
+  sendMessage?: any[];
   visualization?: VisualizationData;
+  inlineData: Blob[];
 }
