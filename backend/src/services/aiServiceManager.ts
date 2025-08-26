@@ -9,7 +9,7 @@ export class AIServiceManager {
   static createSession(
     sessionId: string,
     apiKey: string,
-    serviceType: "gemini" | "multimodel" = "gemini"
+    serviceType: "gemini" | "multimodel" = "multimodel"
   ): GeminiService | AIMultiModelService {
     let service: GeminiService | AIMultiModelService;
 
