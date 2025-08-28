@@ -231,6 +231,7 @@ export class AIMultiModelService {
             break;
           case "text-delta":
             contentTextArray.push(part.text);
+            break;
           default:
             // parts.push({...part, type: part.type === ' '});
             break;

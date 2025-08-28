@@ -7,6 +7,19 @@ import remarkGfm from "remark-gfm";
 const MessageList: React.FC = () => {
   const { state } = useAppContext();
 
+  const downloadCSV = (csvContent: string, fileName: string) => {
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = fileName || "data.csv"; // Default filename if not provided
+    document.body.appendChild(link); // Append to body to make it clickable
+    link.click(); // Programmatically click the link
+    document.body.removeChild(link); // Clean up the element
+    URL.revokeObjectURL(url); // Release the temporary URL
+  };
+
   if (state.messages.length === 0) {
     return (
       <div className="bg-white rounded-lg shadow-md p-8 text-center">
@@ -93,6 +106,31 @@ const MessageList: React.FC = () => {
                   return (
                     <img src={`data:image/png;base64,${inlineData.data}`}></img>
                   );
+                case "text/csv":
+                  return (
+                    <div>
+                      CSV file{" "}
+                      <button
+                        onClick={() =>
+                          downloadCSV(
+                            atob(inlineData.data || ""),
+                            "AI-report-result.csv"
+                          )
+                        }
+                      >
+                        Download
+                      </button>
+                    </div>
+                  );
+                case "image/svg+xml":
+                  return (
+                    <img
+                      src={`data:image/svg+xml;utf8,${encodeURIComponent(
+                        atob(inlineData.data || "")
+                      )}`}
+                    />
+                  );
+                  break;
                 default:
                   return `unhandled inlineData type: ${inlineData.mimeType}`;
               }
