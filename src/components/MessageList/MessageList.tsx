@@ -1,6 +1,8 @@
 import React from "react";
 import { useAppContext } from "../../context/AppContext";
 import DataVisualization from "../DataVisualization";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const MessageList: React.FC = () => {
   const { state } = useAppContext();
@@ -74,7 +76,9 @@ const MessageList: React.FC = () => {
 
               <div className="flex-1 min-w-0">
                 <div className="whitespace-pre-wrap break-words">
-                  {message.content}
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    {message.content}
+                  </ReactMarkdown>
                 </div>
 
                 <div className="text-xs opacity-70 mt-2">

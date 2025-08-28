@@ -140,7 +140,7 @@ export class GeminiService {
           { parts: [{ text: message }], role: "user" },
         ],
         config: {
-          tools: [{ codeExecution: {} }, { urlContext: {} }],
+          tools: [{ codeExecution: {} }],
           //   thinkingConfig: {
           //     includeThoughts: false,
           //     thinkingBudget: 0,

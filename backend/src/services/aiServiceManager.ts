@@ -16,7 +16,7 @@ export class AIServiceManager {
     if (serviceType === "gemini") {
       service = new GeminiService(apiKey);
     } else {
-      service = new AIMultiModelService(apiKey);
+      service = new AIMultiModelService(apiKey, true);
     }
 
     this.instances.set(sessionId, service);
